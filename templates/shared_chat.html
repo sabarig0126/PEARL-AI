@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="color-scheme" content="dark light">
+  <title>{{ title|e }} · PEARL AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261205-shared-full-ui-1">
+  <style>
+    html,body{min-height:100%;height:100%;overflow:hidden}
+    .app-container{padding:12px;display:flex}
+    .shared-main{width:100%;max-width:none;margin:0 auto}
+    .shared-topbar{justify-content:flex-start;gap:12px;border-bottom:1px solid var(--border)}
+    .shared-brand{display:flex;align-items:center;gap:9px;font-weight:750;white-space:nowrap}
+    .shared-brand img{width:34px;height:34px;object-fit:contain}
+    .shared-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:14px}
+    .shared-badge{margin-left:auto;padding:5px 9px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:11px;white-space:nowrap}
+    .shared-chat-area{padding:14px 22px 22px}
+    .shared-messages{display:flex;max-width:900px;width:100%;margin:0 auto;flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:14px;padding:12px 8px 24px;scroll-behavior:smooth}
+    .shared-message{display:flex;width:100%;gap:10px}
+    .shared-message.user-message{justify-content:flex-end}
+    .shared-message.assistant-message{justify-content:flex-start}
+    .shared-message .message-bubble{max-width:min(82%,760px);min-width:0}
+    .shared-message .message-content{max-width:100%;padding:13px 16px;border-radius:13px;background:var(--surface);color:var(--text);font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+    .shared-message.user-message .message-content{background:#293a79}
+    .shared-message .answer-box p{margin:0 0 9px;white-space:pre-wrap}
+    .shared-message .answer-box p:last-child{margin-bottom:0}
+    .shared-message .answer-box h2,.shared-message .answer-box h3,.shared-message .answer-box h4{margin:10px 0 7px}
+    .shared-message .answer-box ul,.shared-message .answer-box ol{padding-left:22px;margin:7px 0}
+    .shared-message .answer-box li{margin:4px 0}
+    .shared-message .answer-box a{color:#9eb9ff;text-decoration:underline}
+    .shared-message .uploaded-image-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+    .shared-message .uploaded-image-grid img{max-width:min(260px,65vw);max-height:320px;object-fit:contain;border-radius:10px;cursor:zoom-in}
+    .shared-message .generated-image{display:block;width:min(100%,560px);max-height:560px;object-fit:contain;margin-top:12px;border-radius:12px;cursor:zoom-in}
+    .shared-message .attachment-note{margin-top:8px;color:var(--muted);font-size:12px}
+    .shared-message .provider-attribution{display:inline-flex;margin-top:8px;color:var(--muted);font-size:10px;opacity:.8}
+    .shared-message .markdown-table{width:100%;border-collapse:collapse;margin:10px 0;display:block;overflow-x:auto}
+    .shared-message .markdown-table th,.shared-message .markdown-table td{border:1px solid var(--border);padding:8px 10px;text-align:left;min-width:90px}
+    .shared-message .markdown-table th{background:var(--surface-hover)}
+    .shared-message .answer-box blockquote{margin:9px 0;padding:8px 12px;border-left:3px solid var(--primary);background:var(--surface-hover);border-radius:0 7px 7px 0}
+    .shared-message .answer-box hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+    .shared-message .code-block{width:100%;margin:8px 0;overflow:hidden;border:1px solid var(--border);border-radius:10px;background:#080f22}
+    .shared-message .code-header{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;background:#172344;color:var(--muted);font-size:12px}
+    .shared-message .code-block pre{max-width:100%;padding:13px;overflow-x:auto;color:#e8eaff;font:13px/1.55 Consolas,monospace}
+    .shared-message .code-block pre code{white-space:pre}
+    .shared-footer{padding:10px 16px;text-align:center;color:var(--muted);font-size:11px}
+    .image-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.88);cursor:zoom-out}
+    .image-lightbox.open{display:flex}.image-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:8px}
+    @media(max-width:650px){.app-container{padding:0}.main-content{border:0;border-radius:0}.shared-chat-area{padding:8px}.shared-messages{padding:10px 2px 20px;gap:12px}.shared-message .message-bubble{max-width:94%}.shared-badge{font-size:10px}.shared-title{font-size:12px}}
+  </style>
+</head>
+<body class="shared-page">
+<div class="app-container">
+  <main class="main-content shared-main">
+    <header class="topbar shared-topbar">
+      <div class="shared-brand"><img src="{{ url_for('static', filename='pearl-robot.png') }}" alt="PEARL AI"><span>PEARL AI</span></div>
+      <div class="shared-title" title="{{ title|e }}">{{ title|e }}</div>
+      <span class="shared-badge">Shared conversation · Read only</span>
+    </header>
+    <section class="chat-area shared-chat-area">
+      <div class="chat-messages shared-messages" id="sharedMessages" aria-label="Full shared conversation"></div>
+    </section>
+    <footer class="shared-footer">Shared using PEARL AI</footer>
+  </main>
+</div>
+<div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Image preview"><img alt="Expanded shared attachment"></div>
+<script id="sharedConversationData" type="application/json">{{ messages|tojson }}</script>
+<script src="{{ url_for('static', filename='shared_chat.js') }}?v=20261205-shared-full-ui-1" defer></script>
+</body>
+</html>
