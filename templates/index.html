@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1228">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Pearl AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261207-voice-fix-v1">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='pearl-robot.png') }}?v=20261128-transparent-logo3">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='pearl-robot.png') }}?v=20261128-transparent-logo3">
+</head>
+<body data-pearl-id="{{ current_user.pearl_id|e }}">
+<div class="app-container">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <button class="sidebar-close" id="sidebarCloseButton" type="button" aria-label="Close menu">×</button>
+            <img src="{{ url_for('static', filename='pearl-robot.png') }}" alt="Pearl AI" class="brand-logo">
+            <div class="brand-info">
+                <h2>PEARL <span>AI</span></h2>
+                <p>Your Personal AI Assistant</p>
+            </div>
+        </div>
+
+        <button class="new-chat-button" id="newChatButton" type="button">
+            <span aria-hidden="true">＋</span> New Chat
+        </button>
+
+        <div class="history-heading">MY CHATS</div>
+        <div class="history-list" id="historyList" aria-label="Chat history"></div>
+
+        <div class="sidebar-bottom">
+            <button class="account-info" id="profileCardButton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="profilePopup">
+                <span class="profile-avatar-shell" data-profile-avatar><span class="profile-avatar-fallback">{{ (current_user.pearl_id.split('-')[1] if '-' in current_user.pearl_id else current_user.pearl_id[:2])|upper }}</span></span>
+                <span class="account-details">
+                    <span class="account-name">{{ current_user.name }}</span>
+                    <span class="account-email">{{ current_user.email }}</span>
+                </span>
+            </button>
+            <div class="profile-popup hidden" id="profilePopup" role="menu" aria-label="Profile options">
+                <button class="profile-popup-item" id="settingsButton" type="button" role="menuitem">⚙ <span>Settings</span></button>
+                <form method="POST" action="{{ url_for('logout') }}" class="profile-popup-logout">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="profile-popup-item logout-popup-item" role="menuitem">↪ <span>Logout</span></button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+            <div class="topbar-title">Pearl AI</div>
+
+        </header>
+
+        <section class="chat-area">
+            <div class="welcome-screen" id="welcomeScreen">
+                <img src="{{ url_for('static', filename='pearl-robot.png') }}" alt="Pearl AI robot" class="welcome-logo">
+                <h1>How can I <span>help you</span> today?</h1>
+                <p>Ask anything, get instant answers from Pearl AI.</p>
+                <p class="welcome-creator">Created by Sabarivasan</p>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="typing-indicator" id="typingIndicator" role="status" aria-live="polite">
+                <span class="typing-logo-ring" aria-hidden="true"><img src="{{ url_for('static', filename='pearl-robot.png') }}" alt="" class="typing-logo"></span>
+                <span class="typing-label">Pearl is thinking...</span>
+            </div>
+        </section>
+
+        <footer class="input-area">
+            <div class="input-wrapper">
+                <textarea id="messageInput" placeholder="Ask anything..." rows="1" maxlength="4000" aria-label="Message Pearl AI"></textarea>
+                <button id="sendButton" class="send-button" type="button" aria-label="Send message">↑</button>
+            </div>
+            <p class="input-disclaimer">Pearl AI can make mistakes. Verify important information.</p>
+        </footer>
+    </main>
+</div>
+
+<div class="modal-overlay hidden" id="aboutModal">
+    <div class="about-modal">
+        <button class="modal-close" id="closeAbout" type="button" aria-label="Close">×</button>
+        <img src="{{ url_for('static', filename='pearl-robot.png') }}" alt="Pearl AI" class="modal-logo">
+        <h2>Pearl AI</h2>
+        <p class="modal-subtitle">Your Personal AI Assistant</p>
+        <p class="modal-description">Pearl AI helps you learn, explore ideas, solve problems and create.</p>
+    </div>
+</div>
+
+<div class="modal-overlay hidden" id="settingsModal">
+    <div class="about-modal settings-modal-content">
+        <button class="modal-close" id="closeSettings" type="button" aria-label="Close settings">×</button>
+        <div class="settings-heading">
+            <img class="settings-brand-logo" src="{{ url_for('static', filename='pearl-robot.png') }}" alt="Pearl AI logo">
+            <div><h2>Settings</h2><p class="modal-subtitle">Account, security and appearance</p></div>
+        </div>
+        <nav class="settings-nav" aria-label="Settings sections">
+            <button class="settings-nav-row" type="button" data-settings-panel="accountPanel"><span><strong>Your Account</strong><small>Profile photo and account information</small></span><b>›</b></button>
+            <button class="settings-nav-row" type="button" data-settings-panel="appearancePanel"><span><strong>Appearance</strong><small>Theme, colors, chat preview and typography</small></span><b>›</b></button>
+            <button class="settings-nav-row" type="button" data-settings-panel="passwordPanel"><span><strong>Change Password</strong><small>Update your account password</small></span><b>›</b></button>
+            <button class="settings-nav-row" type="button" data-settings-panel="dangerPanel"><span><strong>Danger Zone</strong><small>View chat history, clear chats or delete account</small></span><b>›</b></button>
+            <button class="settings-nav-row" type="button" id="aboutButton"><span><strong>About Pearl AI</strong><small>App version and information</small></span><b>›</b></button>
+        </nav>
+        <section class="settings-detail hidden" id="accountPanel">
+            <button type="button" class="settings-back" data-settings-back>‹ Settings</button>
+            <h3>Your Account</h3>
+            <div class="account-settings-list">
+                <div class="account-setting-row account-profile-row">
+                    <div class="account-setting-copy">
+                        <strong>Profile</strong>
+                        <small>Change your profile photo</small>
+                    </div>
+                    <span class="profile-avatar-shell settings-avatar-shell" data-profile-avatar aria-label="Profile photo"><span class="profile-avatar-fallback">{{ (current_user.pearl_id.split('-')[1] if '-' in current_user.pearl_id else current_user.pearl_id[:2])|upper }}</span></span>
+                    <div class="account-photo-actions">
+                        <input id="profilePhotoInput" class="visually-hidden-file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Choose profile photo">
+                        <button id="changeProfilePhoto" type="button" class="settings-small-button">Change</button>
+                        <button id="removeProfilePhoto" type="button" class="settings-remove-photo">Remove</button>
+                    </div>
+                    <small class="account-setting-hint">PNG, JPG or WEBP · Max 2 MB · Saved in this browser</small>
+                </div>
+                <div class="account-setting-row">
+                    <div class="account-setting-copy"><strong>Name</strong><small>View only</small></div>
+                    <div class="account-setting-value">{{ current_user.name|e }}</div>
+                </div>
+                <div class="account-setting-row">
+                    <div class="account-setting-copy"><strong>Email</strong><small>View only</small></div>
+                    <div class="account-setting-value">{{ current_user.email|e }}</div>
+                </div>
+                <div class="account-setting-row">
+                    <div class="account-setting-copy"><strong>Pearl ID</strong><small>View only</small></div>
+                    <div class="account-setting-value" id="settingsPearlId">{{ current_user.pearl_id|e }}</div>
+                </div>
+            </div>
+            <p class="settings-feedback" id="profileFeedback" role="status"></p>
+        </section>
+        <section class="settings-detail hidden" id="appearancePanel">
+            <button type="button" class="settings-back" data-settings-back>‹ Settings</button>
+            <h3>Appearance</h3>
+            <div class="appearance-group">
+                <h4>Theme Selection</h4>
+                <div class="theme-card-grid" role="group" aria-label="Theme selection">
+                    <button type="button" class="theme-choice" data-theme-choice="light"><span class="theme-icon">☀</span><strong>Light</strong><span class="theme-check">✓</span></button>
+                    <button type="button" class="theme-choice" data-theme-choice="dark"><span class="theme-icon">☾</span><strong>Dark</strong><span class="theme-check">✓</span></button>
+                </div>
+            </div>
+            <div class="appearance-group">
+                <h4>Accent Color</h4>
+                <div class="accent-options" role="group" aria-label="Accent color">
+                    <button type="button" class="accent-choice" data-accent="#8b5cf6" aria-label="Purple" title="Purple"></button>
+                    <button type="button" class="accent-choice" data-accent="#3b82f6" aria-label="Blue" title="Blue"></button>
+                    <button type="button" class="accent-choice" data-accent="#06b6d4" aria-label="Cyan" title="Cyan"></button>
+                </div>
+            </div>
+            <div class="appearance-group">
+                <h4>Chat Background</h4>
+                <div class="chat-bg-options" role="group" aria-label="Chat background">
+                    <button type="button" class="chat-bg-choice" data-chat-bg="#202638" aria-label="Graphite" title="Graphite"></button>
+                    <button type="button" class="chat-bg-choice" data-chat-bg="#17212d" aria-label="Slate" title="Slate"></button>
+                </div>
+                <div class="chat-live-preview" id="chatLivePreview" aria-live="polite">
+                    <div class="preview-user-message">Hello Pearl AI!</div>
+                    <div class="preview-assistant-message">How can I help you today?</div>
+                    <small>Live Chat Preview</small>
+                </div>
+            </div>
+            <div class="appearance-group">
+                <h4>Font Size</h4>
+                <div class="font-choice-grid" role="group" aria-label="Font size">
+                    <button type="button" class="font-choice" data-font-size="medium">Medium</button>
+                    <button type="button" class="font-choice" data-font-size="large">Large</button>
+                </div>
+            </div>
+            <div class="appearance-group">
+                <h4>Font Style</h4>
+                <div class="font-choice-grid" role="group" aria-label="Font style">
+                    <button type="button" class="font-choice font-hunter" data-font-style="hunter">Hunter</button>
+                    <button type="button" class="font-choice font-grayson" data-font-style="grayson">Grayson</button>
+                </div>
+                <small class="settings-hint">Hunter and Grayson use built-in font-family alternatives; no external font download is required.</small>
+            </div>
+            <div class="appearance-group animation-setting">
+                <div><h4>Smooth Animations</h4><small>Hover effects and smooth transitions</small></div>
+                <label class="switch-control"><input type="checkbox" id="smoothAnimationsToggle"><span class="switch-slider"></span></label>
+            </div>
+            <p class="settings-feedback" id="appearanceFeedback" role="status"></p>
+        </section>
+        <section class="settings-detail hidden settings-security" id="passwordPanel">
+            <button type="button" class="settings-back" data-settings-back>‹ Settings</button>
+            <h3>Change Password</h3>
+            <label for="currentPassword">Current Password</label><div class="password-input-wrap"><input id="currentPassword" type="password" autocomplete="current-password" placeholder="Enter current password"><button type="button" class="password-toggle" data-password-target="currentPassword" aria-label="Show password">◉</button></div>
+            <label for="newPassword">New Password</label><div class="password-input-wrap"><input id="newPassword" type="password" autocomplete="new-password" placeholder="Create a strong password"><button type="button" class="password-toggle" data-password-target="newPassword" aria-label="Show password">◉</button></div>
+            <div class="password-strength-wrap"><div class="password-strength-track"><span id="passwordStrengthBar"></span></div><small id="passwordStrengthText">Password strength: Not entered</small></div>
+            <ul class="password-requirements" id="passwordRequirements">
+                <li data-rule="length">At least 8 characters</li><li data-rule="upper">One uppercase letter</li><li data-rule="lower">One lowercase letter</li><li data-rule="number">One number</li><li data-rule="symbol">One special character</li>
+            </ul>
+            <label for="confirmNewPassword">Confirm New Password</label><div class="password-input-wrap"><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Confirm new password"><button type="button" class="password-toggle" data-password-target="confirmNewPassword" aria-label="Show password">◉</button></div>
+            <button type="button" id="changePasswordButton" class="settings-primary-button">Change Password</button>
+            <p class="settings-feedback" id="passwordFeedback" role="status"></p>
+        </section>
+        <section class="settings-detail hidden" id="dangerPanel">
+            <button type="button" class="settings-back" data-settings-back>‹ Settings</button>
+            <div class="danger-zone-card">
+                <div class="danger-zone-title"><span>⚠</span><div><h3>Danger Zone</h3><small>These actions may permanently remove your data.</small></div></div>
+                <div class="danger-action-row"><div><strong>Chat History</strong><small>View your previous conversations.</small></div><button type="button" id="viewChatHistoryButton" class="settings-secondary-button">View History</button></div>
+                <div class="danger-action-row"><div><strong>Clear All Chats</strong><small>Permanently delete all conversations. This cannot be undone.</small></div><button type="button" id="deleteAllChatsButton" class="settings-danger-button">Clear All Chats</button></div>
+                <div class="danger-action-row"><div><strong>Delete Account</strong><small>Permanently delete your PEARL AI account and associated data.</small></div><button type="button" id="deleteAccountButton" class="settings-danger-button">Delete Account</button></div>
+                <p class="settings-feedback" id="deleteFeedback" role="status"></p>
+            </div>
+        </section>
+    </div>
+</div>
+<div class="settings-confirm-overlay hidden" id="settingsConfirmModal" role="dialog" aria-modal="true" aria-labelledby="settingsConfirmTitle">
+    <div class="settings-confirm-card">
+        <span class="settings-confirm-icon">⚠</span><h3 id="settingsConfirmTitle">Confirm action</h3><p id="settingsConfirmMessage">Are you sure?</p>
+        <div id="deleteAccountPasswordWrap" class="hidden"><label for="deleteAccountPassword">Current password</label><input id="deleteAccountPassword" type="password" autocomplete="current-password" placeholder="Enter current password"><label for="deleteAccountWord">Type DELETE to confirm</label><input id="deleteAccountWord" type="text" autocomplete="off" placeholder="DELETE"></div>
+        <div class="settings-confirm-actions"><button type="button" id="cancelSettingsConfirm" class="settings-secondary-button">Cancel</button><button type="button" id="acceptSettingsConfirm" class="settings-danger-button">Confirm</button></div>
+        <p class="settings-feedback" id="confirmFeedback" role="status"></p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}?v=20261207-voice-fix-v1"></script>
+</body>
+</html>
