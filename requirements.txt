@@ -1,0 +1,10 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Werkzeug
+python-dotenv
+openai
+psycopg[binary]
+pypdf
+requests
+Pillow

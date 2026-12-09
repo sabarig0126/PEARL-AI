@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Get Started | Pearl AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='pearl-robot.png') }}?v=20261128-transparent-logo3"><style>
+        .choice-wrap {
+            min-height: 78vh;
+            display: grid;
+            place-items: center;
+            padding: 48px 20px;
+        }
+
+        .choice-card {
+            width: min(100%, 520px);
+            padding: clamp(28px, 5vw, 48px);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 26px;
+            background: rgba(18,18,38,.88);
+            box-shadow: 0 24px 80px rgba(0,0,0,.28);
+            text-align: center;
+        }
+
+        .choice-logo {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            margin-bottom: 14px;
+        }
+
+        .choice-card h1 {
+            margin: 8px 0 12px;
+            color: #fff;
+            font-size: clamp(30px,5vw,42px);
+        }
+
+        .choice-card p {
+            color: rgba(255,255,255,.72);
+            line-height: 1.7;
+            margin: 0 auto 28px;
+            max-width: 390px;
+        }
+
+        .choice-actions {
+            display: grid;
+            gap: 14px;
+        }
+
+        .choice-actions a {
+            display: block;
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform .18s ease, opacity .18s ease;
+        }
+
+        .choice-actions a:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .choice-primary {
+            color: #fff;
+            background: linear-gradient(110deg,#8056ef,#b05bea);
+        }
+
+        .choice-secondary {
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.24);
+            background: rgba(255,255,255,.06);
+        }
+
+        .choice-back {
+            display: inline-block;
+            margin-top: 24px;
+            color: rgba(255,255,255,.7);
+            text-decoration: none;
+        }
+    </style>
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='pearl-robot.png') }}?v=20261128-transparent-logo3">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="choice-wrap">
+
+        <section class="choice-card" aria-labelledby="choice-title">
+
+            <img
+                class="choice-logo"
+                src="{{ url_for('static', filename='pearl-robot.png') }}"
+                alt="Pearl AI"
+            >
+
+            <div class="eyebrow">WELCOME TO PEARL AI</div>
+
+            <h1 id="choice-title">
+                How would you like to continue?
+            </h1>
+
+            <p>
+                Sign in to return to your conversations,
+                or create a new account to start exploring Pearl AI.
+            </p>
+
+            <div class="choice-actions">
+
+                <a class="choice-primary"
+                   href="{{ url_for('login') }}">
+                    Sign In
+                </a>
+
+                <a class="choice-secondary"
+                   href="{{ url_for('register') }}">
+                    Create an Account / Register
+                </a>
+
+            </div>
+
+            <a class="choice-back"
+               href="{{ url_for('landing') }}">
+                ← Back to home
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

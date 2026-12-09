@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d2b">
+
+    <title>Register | Pearl AI</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='pearl-robot.png') }}?v=20261128-transparent-logo3"><style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 18px;
+            color: white;
+
+            background:
+                radial-gradient(circle at 15% 20%, #6638a8 0, transparent 35%),
+                radial-gradient(circle at 85% 80%, #263e9a 0, transparent 40%),
+                linear-gradient(135deg, #100d2b, #080b19);
+        }
+
+        /* REGISTER CARD */
+
+        .register-card {
+            position: relative;
+            width: 100%;
+            max-width: 850px;
+            padding: 32px 40px;
+
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 25px;
+
+            background: rgba(255,255,255,.10);
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            box-shadow: 0 20px 60px rgba(0,0,0,.35);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 18px;
+            padding: 9px 14px;
+            border: 1px solid rgba(255,255,255,.24);
+            border-radius: 10px;
+            color: #eee9ff;
+            background: rgba(10,10,30,.28);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+        .back-button:hover { background: rgba(167,139,250,.2); border-color: #a78bfa; transform: translateX(-2px); }
+
+        /* LOGO */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            font-size: 30px;
+            font-weight: bold;
+            color: #c4a7ff;
+
+            margin-bottom: 15px;
+        }
+
+        .logo img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        /* HEADING */
+
+        h1 {
+            text-align: center;
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #d0c9e9;
+            margin-bottom: 27px;
+            font-size: 15px;
+        }
+
+        /* FORM GRID */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 19px 24px;
+        }
+
+        .form-group {
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* LABEL */
+
+        label {
+            display: block;
+            color: #eee9ff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* INPUT */
+
+        input {
+            width: 100%;
+            height: 49px;
+            padding: 13px 15px;
+
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.25);
+
+            outline: none;
+
+            background: rgba(10,10,30,.48);
+            color: white;
+
+            font-size: 15px;
+            color-scheme: dark;
+
+            transition: .25s;
+        }
+
+        input::placeholder {
+            color: #c0b8d9;
+        }
+
+        input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(139,92,246,.18);
+        }
+
+        /* PASSWORD REQUIREMENTS */
+
+        .password-info {
+            align-self: center;
+            color: #d5c9f2;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .password-info strong {
+            display: block;
+            color: #eee9ff;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        /* ERROR MESSAGES */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 9px;
+
+            background: rgba(255,90,110,.16);
+            border: 1px solid rgba(255,120,130,.35);
+
+            color: #ffe1e5;
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+        /* REGISTER BUTTON */
+
+        .register-button {
+            width: 100%;
+            height: 51px;
+
+            margin-top: 25px;
+
+            border: none;
+            border-radius: 11px;
+
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            background: linear-gradient(110deg, #7255ed, #a052d9);
+
+            transition: .3s;
+        }
+
+        .register-button:hover {
+            transform: translateY(-2px);
+
+            box-shadow: 0 8px 25px rgba(133,83,255,.35);
+        }
+
+        /* LOGIN LINK */
+
+        .bottom-text {
+            text-align: center;
+            color: #ded8ef;
+
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .bottom-text a {
+            color: #c6a7ff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 700px) {
+            body {
+                align-items: flex-start;
+                padding: 20px 14px;
+            }
+
+            .register-card {
+                max-width: 540px;
+                padding: 30px 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .password-info {
+                margin-top: 0;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 380px) {
+            .register-card {
+                padding: 25px 18px;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            input {
+                font-size: 14px;
+            }
+        }
+
+    
+        .password-input-wrap { position:relative; width:100%; display:flex; align-items:center; }
+        .password-input-wrap > input { width:100%; padding-right:48px !important; }
+        .password-toggle { position:absolute; right:9px; top:50%; transform:translateY(-50%); width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:8px; background:transparent; color:inherit; cursor:pointer; opacity:.72; font-size:19px; }
+        .password-toggle:hover { opacity:1; background:rgba(128,128,128,.12); }
+
+</style>
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='pearl-robot.png') }}?v=20261128-transparent-logo3">
+</head>
+
+<body>
+
+    <main class="register-card">
+
+        <a class="back-button" href="{{ url_for('landing') }}" aria-label="Back to home">← Back</a>
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            <img
+                src="{{ url_for('static', filename='pearl-robot.png') }}"
+                alt="Pearl AI Logo"
+            >
+            <span>PEARL AI</span>
+        </div>
+
+        <!-- HEADING -->
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Join Pearl AI today.
+        </p>
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- REGISTER FORM -->
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <div class="form-grid">
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <!-- DATE OF BIRTH -->
+
+                <div class="form-group">
+                    <label for="birthday">Date of Birth</label>
+
+                    <input
+                        type="date"
+                        id="birthday"
+                        name="birthday"
+                        required
+                    >
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-input-wrap"><input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create password"
+                        autocomplete="new-password"
+                        required
+                    ><button type="button" class="password-toggle" aria-label="Show password"><span aria-hidden="true">◉</span></button></div>
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+
+                    <div class="password-input-wrap"><input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Confirm password"
+                        autocomplete="new-password"
+                        required
+                    ><button type="button" class="password-toggle" aria-label="Show password"><span aria-hidden="true">◉</span></button></div>
+                </div>
+
+                <!-- PASSWORD RULES -->
+
+                <div class="password-info">
+
+                    <strong>Password must contain:</strong>
+
+                    • Minimum 8 characters<br>
+                    • At least 1 uppercase letter (A-Z)<br>
+                    • At least 1 lowercase letter (a-z)<br>
+                    • At least 1 number (0-9)<br>
+                    • At least 1 special character (@, #, $, !)
+
+                </div>
+
+            </div>
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit" class="register-button">
+                Create Account →
+            </button>
+
+        </form>
+
+        <!-- LOGIN LINK -->
+
+        <p class="bottom-text">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+    </main>
+
+<script>
+document.querySelectorAll(".password-toggle").forEach(button => {
+    button.addEventListener("click", () => {
+        const field = button.parentElement.querySelector('input[type="password"], input[type="text"]');
+        if (!field) return;
+        const show = field.type === "password";
+        field.type = show ? "text" : "password";
+        button.innerHTML = show ? '<span aria-hidden="true">⊘</span>' : '<span aria-hidden="true">◉</span>';
+        button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+});
+</script>
+</body>
+</html>
