@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,7 +54,6 @@
         <header class="topbar">
             <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
             <div class="topbar-title">Pearl AI</div>
-
         </header>
 
         <section class="chat-area">
@@ -104,6 +104,7 @@
             <button class="settings-nav-row" type="button" data-settings-panel="dangerPanel"><span><strong>Danger Zone</strong><small>View chat history, clear chats or delete account</small></span><b>›</b></button>
             <button class="settings-nav-row" type="button" id="aboutButton"><span><strong>About Pearl AI</strong><small>App version and information</small></span><b>›</b></button>
         </nav>
+
         <section class="settings-detail hidden" id="accountPanel">
             <button type="button" class="settings-back" data-settings-back>‹ Settings</button>
             <h3>Your Account</h3>
@@ -136,6 +137,7 @@
             </div>
             <p class="settings-feedback" id="profileFeedback" role="status"></p>
         </section>
+
         <section class="settings-detail hidden" id="appearancePanel">
             <button type="button" class="settings-back" data-settings-back>‹ Settings</button>
             <h3>Appearance</h3>
@@ -187,19 +189,28 @@
             </div>
             <p class="settings-feedback" id="appearanceFeedback" role="status"></p>
         </section>
+
         <section class="settings-detail hidden settings-security" id="passwordPanel">
             <button type="button" class="settings-back" data-settings-back>‹ Settings</button>
             <h3>Change Password</h3>
-            <label for="currentPassword">Current Password</label><div class="password-input-wrap"><input id="currentPassword" type="password" autocomplete="current-password" placeholder="Enter current password"><button type="button" class="password-toggle" data-password-target="currentPassword" aria-label="Show password">◉</button></div>
-            <label for="newPassword">New Password</label><div class="password-input-wrap"><input id="newPassword" type="password" autocomplete="new-password" placeholder="Create a strong password"><button type="button" class="password-toggle" data-password-target="newPassword" aria-label="Show password">◉</button></div>
+            <label for="currentPassword">Current Password</label>
+            <div class="password-input-wrap"><input id="currentPassword" type="password" autocomplete="current-password" placeholder="Enter current password"><button type="button" class="password-toggle" data-password-target="currentPassword" aria-label="Show password">◉</button></div>
+            <label for="newPassword">New Password</label>
+            <div class="password-input-wrap"><input id="newPassword" type="password" autocomplete="new-password" placeholder="Create a strong password"><button type="button" class="password-toggle" data-password-target="newPassword" aria-label="Show password">◉</button></div>
             <div class="password-strength-wrap"><div class="password-strength-track"><span id="passwordStrengthBar"></span></div><small id="passwordStrengthText">Password strength: Not entered</small></div>
             <ul class="password-requirements" id="passwordRequirements">
-                <li data-rule="length">At least 8 characters</li><li data-rule="upper">One uppercase letter</li><li data-rule="lower">One lowercase letter</li><li data-rule="number">One number</li><li data-rule="symbol">One special character</li>
+                <li data-rule="length">At least 8 characters</li>
+                <li data-rule="upper">One uppercase letter</li>
+                <li data-rule="lower">One lowercase letter</li>
+                <li data-rule="number">One number</li>
+                <li data-rule="symbol">One special character</li>
             </ul>
-            <label for="confirmNewPassword">Confirm New Password</label><div class="password-input-wrap"><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Confirm new password"><button type="button" class="password-toggle" data-password-target="confirmNewPassword" aria-label="Show password">◉</button></div>
+            <label for="confirmNewPassword">Confirm New Password</label>
+            <div class="password-input-wrap"><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Confirm new password"><button type="button" class="password-toggle" data-password-target="confirmNewPassword" aria-label="Show password">◉</button></div>
             <button type="button" id="changePasswordButton" class="settings-primary-button">Change Password</button>
             <p class="settings-feedback" id="passwordFeedback" role="status"></p>
         </section>
+
         <section class="settings-detail hidden" id="dangerPanel">
             <button type="button" class="settings-back" data-settings-back>‹ Settings</button>
             <div class="danger-zone-card">
@@ -212,11 +223,22 @@
         </section>
     </div>
 </div>
+
 <div class="settings-confirm-overlay hidden" id="settingsConfirmModal" role="dialog" aria-modal="true" aria-labelledby="settingsConfirmTitle">
     <div class="settings-confirm-card">
-        <span class="settings-confirm-icon">⚠</span><h3 id="settingsConfirmTitle">Confirm action</h3><p id="settingsConfirmMessage">Are you sure?</p>
-        <div id="deleteAccountPasswordWrap" class="hidden"><label for="deleteAccountPassword">Current password</label><input id="deleteAccountPassword" type="password" autocomplete="current-password" placeholder="Enter current password"><label for="deleteAccountWord">Type DELETE to confirm</label><input id="deleteAccountWord" type="text" autocomplete="off" placeholder="DELETE"></div>
-        <div class="settings-confirm-actions"><button type="button" id="cancelSettingsConfirm" class="settings-secondary-button">Cancel</button><button type="button" id="acceptSettingsConfirm" class="settings-danger-button">Confirm</button></div>
+        <span class="settings-confirm-icon">⚠</span>
+        <h3 id="settingsConfirmTitle">Confirm action</h3>
+        <p id="settingsConfirmMessage">Are you sure?</p>
+        <div id="deleteAccountPasswordWrap" class="hidden">
+            <label for="deleteAccountPassword">Current password</label>
+            <input id="deleteAccountPassword" type="password" autocomplete="current-password" placeholder="Enter current password">
+            <label for="deleteAccountWord">Type DELETE to confirm</label>
+            <input id="deleteAccountWord" type="text" autocomplete="off" placeholder="DELETE">
+        </div>
+        <div class="settings-confirm-actions">
+            <button type="button" id="cancelSettingsConfirm" class="settings-secondary-button">Cancel</button>
+            <button type="button" id="acceptSettingsConfirm" class="settings-danger-button">Confirm</button>
+        </div>
         <p class="settings-feedback" id="confirmFeedback" role="status"></p>
     </div>
 </div>

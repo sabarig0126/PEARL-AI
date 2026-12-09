@@ -141,8 +141,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        let finalTranscript = "";
-        let voiceBase = "";
         let voiceChatId = null;
         let renderingVoiceTranscript = false;
 
@@ -200,9 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
             sessionRecognition.interimResults = true;
 
             const sessionBase = input.value || "";
-            voiceBase = sessionBase;
             voiceChatId = getActiveChat()?.id ?? null;
-            finalTranscript = "";
 
             sessionRecognition.onstart = () => {
                 if (recognition !== sessionRecognition) return;
@@ -230,7 +226,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (transcript) pieces.push(transcript);
                 }
                 const currentTranscript = pieces.join(" ").replace(/\s+/g, " ").trim();
-                finalTranscript = currentTranscript;
                 renderTranscript(currentTranscript, sessionBase);
             };
 
@@ -257,10 +252,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 // Keep the visible input exactly as it is; the next session takes
                 // a fresh snapshot of the user's current (possibly edited) text.
                 recognition = null;
-                voiceBase = "";
                 voiceChatId = null;
-                input.dataset.voiceBase = "";
             };
+
+            // Mark as starting/listening immediately. Some browsers fire onstart
+            // asynchronously, and the user may click Stop before that event.
+            isListening = true;
+            micButton.classList.add("listening");
+            micButton.textContent = "⏹";
+            micButton.title = "Stop voice typing";
+            micButton.setAttribute("aria-label", "Stop voice typing");
+            micButton.setAttribute("aria-pressed", "true");
 
             try {
                 sessionRecognition.start();
