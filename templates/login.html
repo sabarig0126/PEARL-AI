@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Pearl AI</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='pearl-robot.png') }}?v=20261128-transparent-logo3"><style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            color: white;
+            background:
+                radial-gradient(circle at 15% 20%, #6638a8 0, transparent 35%),
+                radial-gradient(circle at 85% 80%, #263e9a 0, transparent 40%),
+                linear-gradient(135deg, #100d2b, #080b19);
+        }
+
+        .login-card {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            padding: 42px 38px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 25px;
+            background: rgba(255,255,255,.10);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0,0,0,.35);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 22px;
+            padding: 9px 14px;
+            border: 1px solid rgba(255,255,255,.24);
+            border-radius: 10px;
+            color: #eee9ff;
+            background: rgba(10,10,30,.28);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+        .back-button:hover { background: rgba(167,139,250,.2); border-color: #a78bfa; transform: translateX(-2px); }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #c4a7ff;
+            margin-bottom: 30px;
+        }
+
+        .logo img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #d0c9e9;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #eee9ff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 11px;
+            border: 1px solid rgba(255,255,255,.25);
+            outline: none;
+            background: rgba(10,10,30,.48);
+            color: white;
+            font-size: 15px;
+        }
+
+        input::placeholder {
+            color: #c0b8d9;
+        }
+
+        input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(139,92,246,.18);
+        }
+
+        .forgot {
+            display: block;
+            text-align: right;
+            color: #c6b2ff;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: -8px;
+            margin-bottom: 23px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(110deg, #7255ed, #a052d9);
+            transition: .3s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(133,83,255,.35);
+        }
+
+        .bottom-text {
+            text-align: center;
+            color: #ded8ef;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .bottom-text a {
+            color: #c6a7ff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 9px;
+            background: rgba(255,90,110,.16);
+            border: 1px solid rgba(255,120,130,.35);
+            color: #ffe1e5;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        @media(max-width:480px) {
+            .login-card {
+                padding: 32px 23px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    
+        .password-input-wrap { position:relative; width:100%; display:flex; align-items:center; }
+        .password-input-wrap > input { width:100%; padding-right:48px !important; }
+        .password-toggle { position:absolute; right:9px; top:50%; transform:translateY(-50%); width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:8px; background:transparent; color:inherit; cursor:pointer; opacity:.72; font-size:19px; }
+        .password-toggle:hover { opacity:1; background:rgba(128,128,128,.12); }
+
+</style>
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='pearl-robot.png') }}?v=20261128-transparent-logo3">
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <a class="back-button" href="{{ url_for('landing') }}" aria-label="Back to home">← Back</a>
+
+    <div class="logo">
+        <img src="{{ url_for('static', filename='pearl-robot.png') }}" alt="Pearl AI">
+        PEARL AI
+    </div>
+
+    <h1>Welcome Back!</h1>
+    <p class="subtitle">Login to continue to Pearl AI.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="login_id">Pearl ID / Email</label>
+            <input
+                type="text"
+                id="login_id"
+                name="login_id"
+                placeholder="Enter your Pearl ID or email"
+                autocomplete="username"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-input-wrap"><input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            ><button type="button" class="password-toggle" aria-label="Show password"><span aria-hidden="true">◉</span></button></div>
+        </div>
+
+        <button type="submit" class="login-button">
+            Login →
+        </button>
+
+    </form>
+
+    <p class="bottom-text">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Register</a>
+    </p>
+
+</div>
+
+<script>
+document.querySelectorAll(".password-toggle").forEach(button => {
+    button.addEventListener("click", () => {
+        const field = button.parentElement.querySelector('input[type="password"], input[type="text"]');
+        if (!field) return;
+        const show = field.type === "password";
+        field.type = show ? "text" : "password";
+        button.innerHTML = show ? '<span aria-hidden="true">⊘</span>' : '<span aria-hidden="true">◉</span>';
+        button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+});
+</script>
+</body>
+</html>
